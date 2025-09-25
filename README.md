@@ -8,7 +8,27 @@
 
 ## Установка
 
-1. Установите зависимости:
+1. Клонируйте репозиторий:
+```bash
+git clone <repository-url>
+cd student-performance
+```
+
+2. Создайте виртуальное окружение:
+```bash
+python -m venv .venv
+```
+
+3. Активируйте виртуальное окружение:
+```bash
+# Windows
+.venv\Scripts\activate
+
+# Linux/macOS
+source .venv/bin/activate
+```
+
+4. Установите зависимости:
 ```bash
 pip install -r requirements.txt
 ```
@@ -115,6 +135,51 @@ class TeacherPerformanceReport(BaseReport):
 # Регистрация
 generator = ReportGenerator()
 generator.register_report('teacher-performance', TeacherPerformanceReport)
+```
+
+## Разработка
+
+### Работа с Git
+
+1. **Клонирование репозитория:**
+```bash
+git clone <repository-url>
+cd student-performance
+```
+
+2. **Создание новой ветки для разработки:**
+```bash
+git checkout -b feature/new-feature
+```
+
+3. **Добавление изменений:**
+```bash
+git add .
+git commit -m "Описание изменений"
+```
+
+4. **Отправка изменений:**
+```bash
+git push origin feature/new-feature
+```
+
+### Структура проекта
+
+```
+student-performance/
+├── main.py                    # Главный модуль с CLI
+├── src/                       # Исходный код
+│   ├── data_processor.py      # Обработка CSV данных
+│   └── reports/               # Модули отчетов
+│       ├── base_report.py     # Базовый класс отчетов
+│       ├── student_performance_report.py  # Отчет об успеваемости
+│       └── report_generator.py # Генератор отчетов
+├── tests/                     # Тесты
+├── test_data/                 # Тестовые данные
+├── requirements.txt           # Зависимости
+├── pytest.ini               # Конфигурация тестов
+├── .gitignore               # Игнорируемые файлы
+└── README.md                 # Документация
 ```
 
 ## Требования
